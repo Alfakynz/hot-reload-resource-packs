@@ -12,14 +12,24 @@ base {
 
 repositories {
 	maven { url "https://api.modrinth.com/maven" }
+	maven { url "https://maven.shedaniel.me/" }
+	maven { url "https://maven.terraformersmc.com/" }
 }
 
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	mappings loom.officialMojangMappings()
 
+	// Dependencies
 	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+	modCompileOnly("me.shedaniel.cloth:cloth-config-fabric:${clothconfig_version}") {
+		exclude group: "net.fabricmc.fabric-api"
+	}
+	modRuntimeOnly("me.shedaniel.cloth:cloth-config-fabric:${clothconfig_version}") {
+		exclude group: "net.fabricmc.fabric-api"
+	}
+	modImplementation("com.terraformersmc:modmenu:${project.modmenu_version}")
 }
 
 processResources {
