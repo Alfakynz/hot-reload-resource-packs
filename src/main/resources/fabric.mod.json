@@ -10,19 +10,30 @@
 	],
 	"contact": {
 		"homepage": "${mod_website}",
-		"sources": "${mod_website}"
+		"sources": "${mod_website}",
+		"issues": "${mod_website}/issues"
 	},
 	"license": "${mod_license}",
 	"icon": "assets/hot_reload_resource_packs/icon.png",
 	"environment": "*",
 	"entrypoints": {
-		"main": [
-			"online.carteris.hot_reload_resource_packs.HotReloadResourcePacks"
-		]
+		"main": ["online.carteris.hot_reload_resource_packs.HotReloadResourcePacks"],
+		"modmenu": ["online.carteris.hot_reload_resource_packs.config.ModMenuIntegration"]
 	},
 	"depends": {
 		"fabricloader": ">=${loader_version}",
 		"minecraft": ">=${minecraft_version}",
 		"java": ">=25"
+	},
+	"suggests": {
+		"modmenu": "*",
+		"cloth-config": "*"
+	},
+	"custom": {
+		"modmenu": {
+			"links": {
+				"modmenu.discord": "https://discord.gg/TcmUQHZ5U4"
+			}
+		}
 	}
 }
