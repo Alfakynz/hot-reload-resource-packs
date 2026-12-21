@@ -14,6 +14,7 @@
 
 - Reloads resource packs when changes to the resourcepacks folder are made (from the original [mod](https://modrinth.com/project/8xOCApGi)). 
 - Prevents reloadResources() twice on Linux and macOS
+- Adds a config file (via Cloth Config API)
 - Ported to Forge and NeoForge
 - Support Resourcify
 
