@@ -3,6 +3,7 @@ package online.carteris.hot_reload_resource_packs;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
+import online.carteris.hot_reload_resource_packs.config.Config;
 import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -18,6 +19,7 @@ public class HotReloadResourcePacks implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        Config.load();
         client = Minecraft.getInstance();
 
         var resource_packs_path = getResourcePacksPath();
