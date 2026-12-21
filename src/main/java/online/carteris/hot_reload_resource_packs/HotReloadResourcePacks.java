@@ -4,6 +4,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.fml.loading.FMLPaths;
+import online.carteris.hot_reload_resource_packs.config.Config;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -18,6 +19,7 @@ public class HotReloadResourcePacks {
 
     public HotReloadResourcePacks() {
         if (FMLEnvironment.getDist() == Dist.CLIENT) {
+            Config.load();
             Path resourcePacksPath = getResourcePacksPath();
             hot_reloader = new HotReloader(LOGGER, resourcePacksPath);
             hot_reloader.start();
