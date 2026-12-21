@@ -10,6 +10,10 @@ base {
 	archivesName = project.archives_base_name + "-neoforge-" + project.minecraft_version
 }
 
+repositories {
+	maven { url "https://maven.shedaniel.me/" }
+}
+
 neoForge {
 	// Specify the version of NeoForge to use.
 	version = project.loader_version
@@ -42,6 +46,8 @@ neoForge {
 
 dependencies {
 	compileOnly 'org.jetbrains:annotations:24.0.0'
+	compileOnly"me.shedaniel.cloth:cloth-config-neoforge:${clothconfig_version}"
+	runtimeOnly "me.shedaniel.cloth:cloth-config-neoforge:${clothconfig_version}"
 }
 
 processResources {
