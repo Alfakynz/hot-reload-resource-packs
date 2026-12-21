@@ -5,6 +5,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.fml.loading.FMLPaths;
 import net.minecraft.client.Minecraft;
+import online.carteris.hot_reload_resource_packs.config.Config;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -20,6 +21,7 @@ public class HotReloadResourcePacks {
 
     public HotReloadResourcePacks() {
         if (FMLEnvironment.dist == Dist.CLIENT) {
+            Config.load();
             client = Minecraft.getInstance();
 
             Path resourcePacksPath = getResourcePacksPath();

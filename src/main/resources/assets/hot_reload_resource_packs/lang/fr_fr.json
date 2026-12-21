@@ -1,0 +1,5 @@
+{
+  "option.hrrp.config.title": "Options de Hot Reload Resource Packs Forked",
+  "option.hrrp.config.general.enable": "Activer",
+  "option.hrrp.config.general.reload_delay": "Délai de rafraichissement (ms)"
+}
